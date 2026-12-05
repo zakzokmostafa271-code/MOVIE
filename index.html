@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiswasTech-Movie Discover</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Biswas <span class="logo-hightlight">XTech</span></div>
+
+    <div class="nav-actions">
+        <button id="fav-toggle">
+            🤍 Favorites <span id="fav-count"> (0)</span>
+        </button>
+
+        <button id="api-settings">🔑 API Key</button>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="hero-cotent">
+        <h1>Unlimited Movies, TV Shows, and More.</h1>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search for Movies, series..."
+            >
+
+            <select id="type-select">
+                <option value="">All</option>
+                <option value="movie">Movies</option>
+                <option value="series">TV series</option>
+            </select>
+
+            <button class="search-btn" id="search-btn">Search</button>
+        </div>
+    </div>
+</div>
+
+<div class="content-wrpper">
+
+    <div class="section-title">
+        <span>Trending Results</span>
+        
+    </div>
+
+    <div id="movie-grid" class="Movie-grid">
+
+        <div class="card skeleton skeleton-card">
+            <div class="card-poster"></div>
+            <div class="card-info"></div>
+        </div>
+
+        <div class="card skeleton skeleton-card">
+            <div class="card-poster"></div>
+            <div class="card-info"></div>
+        </div>
+
+        <div class="card skeleton skeleton-card">
+            <div class="card-poster"></div>
+            <div class="card-info"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Movie Details Modal -->
+<div class="model-overlay" id="movie-modal">
+    <div class="model-content">
+
+        <button class="model-close">X</button>
+
+        <div class="model-body">
+
+            <div class="model-poster">
+                <img id="m-img" src="" alt="poster">
+            </div>
+
+            <div class="model-details">
+
+                <h2 id="m-title" class="model-title">Title</h2>
+
+                <div class="model-meta">
+                    <span id="m-year">2023</span> .
+                    <span id="m-rated" class="rating-badge">PG-13</span> .
+                    <span id="m-runtime">120 min</span>
+                </div>
+
+                <p id="m-plot" class="model-polt">
+                    Plot description goes here..
+                </p>
+
+                <div class="model-row">
+                    <strong>Genre:</strong>
+                    <span id="m-genre" class="model-tag">Action</span>
+                </div>
+
+                <div class="model-row">
+                    <strong>Director:</strong>
+                    <span id="m-director" class="model-director">Name</span>
+                </div>
+
+                <button id="m-fav-btn" class="fav-action-btn">
+                    Add to Favorites
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- API Settings Modal -->
+<div class="model-overlay" id="api-modal">
+    <div class="model-content api-model-content">
+
+        <button class="model-close">X</button>
+
+        <h2>Settings</h2>
+
+        <input
+            type="text"
+            id="api-key-input"
+            class="form-input"
+            placeholder="Enter OMDb API Key"
+        >
+
+        <p class="api-hint">Leave empty to use Demo mode.</p>
+
+        <button class="search-btn full-width-btn" id="save-api-key">
+            Save Key
+        </button>
+
+    </div>
+</div>
+
+<div id="toast">Message here</div>
+
+<script src="App.js"></script>
+
+</body>
+</html>
